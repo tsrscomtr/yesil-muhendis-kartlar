@@ -1,0 +1,19 @@
+{
+  "slug": "panel-002-isi-haritasi",
+  "konu": "Panel özelliği · Konu ısı haritası",
+  "bolum": "Konu ısı haritası",
+  "baslik": "Hangi konuda hazırsınız, hangisinde değilsiniz?",
+  "kisa_baslik": "Eksiğinizi tek bakışta görün",
+  "ozet": "Konu ısı haritası, 22 başlıktaki 880 sorunun her biri için başarı yüzdenizi ve çözdüğünüz soru sayısını gösterir. Yeşil kutular güçlü alanları, kırmızı kutular tekrar gereken başlıkları işaret eder. Bir kutuya tıkladığınızda o konunun soruları süzülür.",
+  "kural": "Çalışma planınızı tahmine değil, kendi sonuçlarınıza göre kurun.",
+  "rakamlar": [
+    {"etiket": "TSRS 1 · güçlü alan", "alt": "6/187 çözüldü · 1 yanlış", "deger": "%83", "renk": "yesil"},
+    {"etiket": "TSRS 2 · gelişiyor", "alt": "7/204 çözüldü · 4 yanlış", "deger": "%43", "renk": "koyu"},
+    {"etiket": "Geçiş ve Kurul kararları", "alt": "3/41 çözüldü · tekrar gerekli", "deger": "%33", "renk": "gri"}
+  ],
+  "birim": "",
+  "ekran": "paneller/kaynak/panel-002-isi-haritasi_ekran.png",
+  "kesit1": "paneller/kaynak/panel-002-isi-haritasi_ekran.png",
+  "kesit2": "paneller/kaynak/panel-002-isi-haritasi_ekran.png",
+  "not": "Görseldeki ilerleme değerleri örnek bir üye hesabına aittir."
+}

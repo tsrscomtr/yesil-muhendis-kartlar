@@ -78,7 +78,16 @@ body{font-family:'Inter Display','Inter',sans-serif;-webkit-font-smoothing:antia
 
 def sayfa(w, h, ic, bg):
     return f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>{CSS}</style></head>
-<body><div class="sayfa" style="width:{w}px;height:{h}px;background:{bg}">{ic}</div></body></html>"""
+<body><div class="sayfa" style="width:{w}px;height:{h}px;background:{bg}">{ic}</div>
+<script>
+// Sığdır: ekran görüntüsü alana sığmıyorsa tarayıcı penceresini oranını koruyarak daralt
+function sigdir(){{document.querySelectorAll('[data-sigdir]').forEach(function(al){{
+  var kap=al.firstElementChild, tar=al.querySelector('.tar'), img=tar&&tar.querySelector('img'); if(!img) return;
+  var cs=getComputedStyle(al), ic=al.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  if(tar.offsetHeight>ic){{var bar=tar.offsetHeight-img.offsetHeight; var gen=(ic-bar)*img.naturalWidth/img.naturalHeight; kap.style.width=gen+'px';}}
+}});}}
+window.addEventListener('load',sigdir);
+</script></body></html>"""
 
 # --- Rakam kartları (tek vaka) ----------------------------------------------
 def rakam_kartlari(koyu=False):
@@ -101,8 +110,8 @@ def sablon_a():
  <div style="display:flex;justify-content:space-between;align-items:center">{marka(True)}<span class="chip" style="background:#d8b56a;color:#0f3b2e">{E(cfg['konu'])}</span></div>
  <div class="serif" style="margin-top:40px;color:#f3eedf;font-size:54px;line-height:1.12;font-weight:700">{E(cfg['baslik'])}</div>
  <div style="margin-top:20px;color:#b9cdc3;font-size:20px;line-height:1.5">{E(cfg['ozet'])}</div>
- <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:26px 0 20px">
-   <div style="width:100%;max-height:100%">{tarayici(EKRAN)}</div></div>
+ <div data-sigdir style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:26px 0 20px">
+   <div style="width:100%">{tarayici(EKRAN)}</div></div>
  <div style="display:flex;gap:14px;margin-bottom:22px">{rakam_kartlari(True)}</div>
  <div class="not" style="text-align:center;color:#a9c3b6;margin-bottom:16px">{E(cfg['not'])}</div>
  <div style="margin:0 -70px;height:96px;background:#d8b56a;display:flex;align-items:center;justify-content:space-between;padding:0 70px">

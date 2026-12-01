@@ -1,0 +1,44 @@
+{
+  "slug": "panel-001-t1-kapsam3",
+  "konu": "TSRS 1 · B50 · Tahmin revizyonu",
+  "bolum": "Örnek kütüphanesi · T1",
+  "baslik": "Tedarikçi verisi rapor onayından sonra geldi. Hata mı, revizyon mu?",
+  "kisa_baslik": "Sonradan gelen veri: hata değil, tahmin revizyonu",
+  "ozet": "2025 Kapsam 3 Kategori 1 emisyonları harcama bazlı faktörle 48.000 tCO₂e olarak tahmin edildi. Tedarikçilerin birincil verileri rapor onayından sonra geldi ve gerçek tutar 44.500 tCO₂e çıktı. 2026 raporunda karşılaştırmalı tutar güncellenir; fark ve nedeni açıklanır.",
+  "kural": "Neden tahmin revizyonu? Bilgi onay tarihinde mevcut değildi ve 2025'teki koşullara ilişkin kanıt sağlıyor.",
+  "rakamlar": [
+    {
+      "etiket": "2025 raporu · tahmin",
+      "alt": "Harcama bazlı ortalama faktör",
+      "deger": "48.000",
+      "renk": "gri"
+    },
+    {
+      "etiket": "Birincil veri · 2026 Ç2",
+      "alt": "Tedarikçilerden gelen gerçek veri",
+      "deger": "44.500",
+      "renk": "koyu"
+    },
+    {
+      "etiket": "Karşılaştırmalı fark",
+      "alt": "2026 raporunda açıklanır",
+      "deger": "−3.500",
+      "renk": "yesil"
+    }
+  ],
+  "soru": {
+    "konu": "TSRS 1 · Karşılaştırmalı bilgi · Kapsam 3",
+    "metin": "2025 Kapsam 3 Kategori 1 emisyonları 48.000 tCO₂e olarak tahmin edildi. Rapor onaylandıktan sonra gelen tedarikçi birincil verileri 44.500 tCO₂e gösteriyor. 2026 raporunda bu fark nasıl ele alınır?",
+    "secenekler": [
+      "A) Önceki dönem hatası olarak düzeltilir (p.83)",
+      "B) Tahmin revizyonu olarak karşılaştırmalı tutar güncellenir (B50)",
+      "C) Revizyon gerekmez; fark yalnızca 2026'da dikkate alınır",
+      "D) Metrik tanımı değişikliği olarak açıklanır (B52)"
+    ]
+  },
+  "birim": "tCO₂e",
+  "ekran": "paneller/kaynak/t1b_ekran.png",
+  "kesit1": "paneller/kaynak/t1b_kesit.png",
+  "kesit2": "paneller/kaynak/t1b_baslik.png",
+  "not": "Rakamlar temsilidir. Raporlanan yıl 2026, karşılaştırmalı yıl 2025."
+}

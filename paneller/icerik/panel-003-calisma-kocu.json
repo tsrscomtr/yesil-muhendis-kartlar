@@ -1,0 +1,36 @@
+{
+  "slug": "panel-003-calisma-kocu",
+  "konu": "Panel özelliği · Çalışma koçu",
+  "bolum": "Çalışma koçu",
+  "baslik": "Hatanız nerede başlıyor: kuralda mı, uygulamada mı?",
+  "kisa_baslik": "Cevaplarınızdan otomatik teşhis",
+  "ozet": "Çalışma koçu her cevabınızdan sonra güncellenir. Hangi düşünme adımında hata yaptığınızı, hangi tuzaklara düştüğünüzü ve şimdi en çok kazandıracak adımı gösterir. Analiz tamamen tarayıcınızda yapılır; hiçbir veri dışarı gönderilmez.",
+  "kural": "Daha çok soru değil, doğru soru çözün.",
+  "rakamlar": [
+    {
+      "etiket": "Kural adımı · zayıf",
+      "alt": "3/7 doğru · hüküm hatırlama",
+      "deger": "%43",
+      "renk": "gri"
+    },
+    {
+      "etiket": "Uygulama adımı · güçlü",
+      "alt": "Kuralı vakaya taşıma",
+      "deger": "%100",
+      "renk": "yesil"
+    },
+    {
+      "etiket": "Tuzak radarı · güncel kurallar",
+      "alt": "Diğer sorularda %64",
+      "deger": "%25",
+      "renk": "koyu"
+    }
+  ],
+  "birim": "",
+  "ekran": "paneller/kaynak/panel-003-calisma-kocu_ekran.png",
+  "kesit1": "paneller/kaynak/panel-003-calisma-kocu_ekran.png",
+  "kesit2": "paneller/kaynak/panel-003-calisma-kocu_ekran.png",
+  "not": "Görseldeki değerler örnek bir üye hesabına aittir.",
+  "panel_odak": true,
+  "ozet_kisa": "Her cevabınızdan sonra güncellenir; hatanın hangi düşünme adımında başladığını, düştüğünüz tuzakları ve şimdi en çok kazandıracak adımı gösterir. Analiz tamamen tarayıcınızda yapılır."
+}

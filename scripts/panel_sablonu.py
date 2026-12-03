@@ -73,6 +73,7 @@ body{font-family:'Inter Display','Inter',sans-serif;-webkit-font-smoothing:antia
 .rd{font-size:34px;font-weight:800;color:#0f3b2e;margin-top:8px}.rd small{font-size:15px;font-weight:600;opacity:.7}
 .rd.gri{color:#7d8a84}.rd.yesil{color:#1f8a5b}
 .cip.k .rd{color:#f3eedf}.cip.k .rd.gri{color:#9fb3a9}.cip.k .rd.yesil{color:#7fd6a6}
+.cip.mini{flex:none;padding:12px 14px;border-radius:12px}.cip.mini .ck{font-size:13px}.cip.mini .cad{font-size:13px;margin:3px 0 4px;min-height:0}.cip.mini .rd{font-size:28px;margin-top:0}
 .sec{background:#fff;border:1.5px solid #d6dfd8;border-radius:12px;padding:15px 20px;font-size:21px;color:#1d2f28}
 """
 
@@ -104,6 +105,8 @@ KOL = "position:absolute;inset:0;display:flex;flex-direction:column"
 
 # --- A: Kurumsal çerçeve (4:5) ---------------------------------------------
 def sablon_a():
+    if cfg.get("panel_odak"):
+        return sablon_a_odak()
     ic = f"""
 <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px"></div>
 <div style="{KOL};padding:58px 70px 0">
@@ -117,6 +120,30 @@ def sablon_a():
  <div style="margin:0 -70px;height:96px;background:#d8b56a;display:flex;align-items:center;justify-content:space-between;padding:0 70px">
   <div style="color:#0f3b2e;font-size:19px;font-weight:600">Bu örnek, panelin <b>{E(cfg['bolum'])}</b> bölümünden</div>
   <div style="color:#0f3b2e;font-size:30px;font-weight:800;letter-spacing:.5px">tsrs.com.tr</div></div>
+</div>"""
+    return 1080, 1350, sayfa(1080, 1350, ic, "linear-gradient(160deg,#134a39 0%,#0b2f24 100%)")
+
+# --- A (panel odaklı): büyük panel, küçük başlık, yanda mini rakam kartları --
+def sablon_a_odak():
+    kartlar = "".join(f"""<div class="cip k mini"><div class="ck">{E(r['etiket'])}</div>
+<div class="cad">{E(r['alt'])}</div><div class="rd {r.get('renk','')}">{r['deger']}</div></div>""" for r in cfg.get("rakamlar", []))
+    ic = f"""
+<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px"></div>
+<div style="{KOL};padding:44px 56px 0">
+ <div style="display:flex;justify-content:space-between;align-items:center">{marka(True, 40)}<span class="chip" style="background:#d8b56a;color:#0f3b2e;font-size:15px">{E(cfg['konu'])}</span></div>
+ <div class="serif" style="margin-top:26px;color:#f3eedf;font-size:40px;line-height:1.14;font-weight:700">{E(cfg['baslik'])}</div>
+ <div style="margin-top:10px;color:#b9cdc3;font-size:17px;line-height:1.45">{E(cfg.get('ozet_kisa', cfg['ozet']))}</div>
+ <div style="flex:1;min-height:0;display:flex;gap:26px;margin:24px 0 20px">
+  <div data-sigdir style="flex:1;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center">
+   <div style="width:100%">{tarayici(EKRAN)}</div></div>
+  <div style="flex:none;width:236px;display:flex;flex-direction:column;justify-content:center;gap:12px">
+   <div style="color:#d8b56a;font-weight:800;font-size:13px;letter-spacing:1.5px">ÖRNEK ÜYE SONUÇLARI</div>
+   {kartlar}
+   <div class="not" style="color:#a9c3b6;font-size:12px;line-height:1.4">{E(cfg['not'])}</div></div>
+ </div>
+ <div style="margin:0 -56px;height:76px;background:#d8b56a;display:flex;align-items:center;justify-content:space-between;padding:0 56px">
+  <div style="color:#0f3b2e;font-size:17px;font-weight:600">Bu ekran, panelin <b>{E(cfg['bolum'])}</b> bölümünden</div>
+  <div style="color:#0f3b2e;font-size:28px;font-weight:800;letter-spacing:.5px">tsrs.com.tr</div></div>
 </div>"""
     return 1080, 1350, sayfa(1080, 1350, ic, "linear-gradient(160deg,#134a39 0%,#0b2f24 100%)")
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yeşil Mühendis Kartları</title>
-<meta name="claude:search" content="Yeşil Mühendis günlük bilgi kartlarını GitHub deposundan canlı okuyan bir galeri. Kartlar numaraya göre listelenir; konuya göre süzülür, aranır ve büyük görünümde ok tuşlarıyla gezilir. Koyu yeşil ve kehribar renkli, kart arşivi ya da Instagram akışı izleyicisi gibi çalışır.">
+<meta name="claude:search" content="Yeşil Mühendis günlük bilgi kartlarını gösteren, yeni kartlar eklendikçe kendini güncelleyen bir galeri. Kartlar numaraya göre listelenir; konuya göre süzülür, aranır ve büyük görünümde ok tuşlarıyla gezilir. Koyu yeşil ve kehribar renkli, kart arşivi ya da Instagram akışı izleyicisi gibi çalışır.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -46,9 +46,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
     <div>
       <span class="pill"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" fill="none" stroke="#10231c" stroke-width="2.4" stroke-linecap="round"/><path d="M5 19 13 11" stroke="#10231c" stroke-width="2.4" stroke-linecap="round"/></svg>Yeşil Mühendis</span>
       <h1>Günün bilgi kartları, tek bir panoda</h1>
-      <p>KGK Kurumsal Sürdürülebilirlik Raporlama Uzmanlığı sınavı için hazırlanan kartlar, <a href="https://github.com/tsrscomtr/yesil-muhendis-kartlar/tree/main/kartlar" style="color:#f0b93b">GitHub deposundan</a> açılışta ve sayfa açıkken her 3 dakikada bir canlı okunur. Depoya eklenen yeni kart, sayfayı yenilemeye gerek kalmadan burada belirir.</p>
+      <p>KGK Kurumsal Sürdürülebilirlik Raporlama Uzmanlığı sınavı için hazırlanan günlük bilgi kartları. Yeni kartlar yayımlandıkça bu sayfada kendiliğinden belirir; sayfayı yenilemeniz gerekmez.</p>
       <div class="stats" id="stats">
-        <div><b id="sCount">–</b>kart dosyası</div>
+        <div><b id="sCount">–</b>bilgi kartı</div>
         <div><b id="sLast">–</b>son kart</div>
         <div><b id="sNew">–</b>son ziyaretten beri yeni</div>
       </div>
@@ -82,7 +82,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
     <div class="ctl">
       <select id="sort" aria-label="Sıralama"><option value="desc">En yeni önce</option><option value="asc">En eski önce</option></select>
       <label><input type="checkbox" id="latest" checked> Yalnız son sürüm</label>
-      <button id="reload" title="Depoyu yeniden oku">Yenile</button>
+      <button id="reload" title="Kartları yenile">Yenile</button>
       <span class="live" id="live"><i></i>Canlı izleniyor</span>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Konu"></div>
@@ -109,7 +109,7 @@ main.band{padding-top:28px}
 </style>
 <main class="band">
   <div class="wrap">
-    <div class="msg" id="msg" role="status">Depo okunuyor…</div>
+    <div class="msg" id="msg" role="status">Kartlar yükleniyor…</div>
     <div class="grid" id="grid"></div>
   </div>
 </main>
@@ -135,9 +135,9 @@ main.band{padding-top:28px}
 </style>
 <div class="toast" id="toast" role="status"><span id="toastT">Yeni kart eklendi</span><button id="toastB">Göster</button></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Kart görünümü">
-  <header><h2 id="lbT"></h2><a id="lbOpen" href="#" target="_blank" rel="noopener">GitHub'da aç</a><button id="lbCopy">Görsel adresini kopyala</button><button id="lbX" aria-label="Kapat">✕</button></header>
+  <header><h2 id="lbT"></h2><button id="lbX" aria-label="Kapat">✕</button></header>
   <div class="stage"><img id="lbImg" alt=""></div>
-  <footer><button id="lbP" aria-label="Önceki">← Önceki</button><span class="pos" id="lbPos"></span><button id="lbN" aria-label="Sonraki">Sonraki →</button><span class="url" id="lbU"></span></footer>
+  <footer><button id="lbP" aria-label="Önceki">← Önceki</button><span class="pos" id="lbPos"></span><button id="lbN" aria-label="Sonraki">Sonraki →</button></footer>
 </div>
 
 <script>
@@ -179,12 +179,12 @@ function titleFor(num,variant,commits){
 }
 async function gh(path){
   const r=await fetch(API+path,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
-  if(!r.ok){const e=new Error(r.status===403||r.status===429?'GitHub istek sınırı doldu (saatte 60 istek). Birkaç dakika sonra Yenile’ye basın.':'GitHub yanıtı: '+r.status);throw e}
+  if(!r.ok){const e=new Error(r.status===403||r.status===429?'Kart listesi şu an alınamıyor. Birkaç dakika sonra Yenile’ye basın.':'Bağlantı hatası ('+r.status+')');throw e}
   return r.json();
 }
 async function load(folder,force){
   if(st.items[folder]&&!force)return render();
-  $('msg').className='msg';$('msg').textContent='Depo okunuyor…';$('msg').hidden=false;
+  $('msg').className='msg';$('msg').textContent='Kartlar yükleniyor…';$('msg').hidden=false;
   try{
     const [files,commits]=await Promise.all([gh(`/contents/${folder}?ref=${B}`),gh(`/commits?path=${folder}&sha=${B}&per_page=100`).catch(()=>[])]);
     const cs=commits.map(c=>{const msg=c.commit.message.split('\n')[0];const m=msg.match(/#\s*(\d+)/);return{msg,num:m?+m[1]:-1,date:new Date(c.commit.committer.date)}});
@@ -204,7 +204,7 @@ async function load(folder,force){
     if(c&&c.length){
       if(!st.items[folder]){st.items[folder]=c.map(x=>({...x,date:x.date?new Date(x.date):null}));ls.set('ym-cache-'+folder,st.items[folder])}
       await probe(folder);render();
-      $('msg').hidden=false;$('msg').className='msg';$('msg').textContent='GitHub şu an liste vermiyor (çoğunlukla saatlik istek sınırı). Son okunan liste gösteriliyor; yeni kartlar görsel adresinden yoklanarak ekleniyor.';
+      $('msg').hidden=false;$('msg').className='msg';$('msg').textContent='Kart listesi şu an güncellenemedi; son kayıtlı liste gösteriliyor. Yeni kartlar yine de kontrol ediliyor.';
     }else{$('msg').className='msg err';$('msg').textContent='Kartlar okunamadı: '+e.message;await probe(folder);if(st.items[folder])render()}
     return false;
   }
@@ -259,7 +259,7 @@ function render(){
   ls.set('ym-ui',{folder:st.folder,sort:st.sort,latest:st.latest});
 }
 function markSeen(){const a=st.items.kartlar;if(a){seen.kartlar=a.map(x=>x.sha);ls.set('ym-seen',seen)}}
-function openLb(i){st.idx=i;const x=st.view[i];if(!x)return;$('lb').classList.add('on');$('lbImg').src=RAW(x.path);$('lbImg').alt=x.title;$('lbT').textContent=(x.num<9999?'#'+x.num+' · ':'')+x.title+(x.variant?' ('+x.variant+')':'');$('lbOpen').href=WEB(x.path);$('lbU').textContent=RAW(x.path);$('lbPos').textContent=(i+1)+' / '+st.view.length;$('lbCopy').textContent='Görsel adresini kopyala'}
+function openLb(i){st.idx=i;const x=st.view[i];if(!x)return;$('lb').classList.add('on');$('lbImg').src=RAW(x.path);$('lbImg').alt=x.title;$('lbT').textContent=(x.num<9999?'#'+x.num+' · ':'')+x.title+(x.variant?' ('+x.variant+')':'');$('lbPos').textContent=(i+1)+' / '+st.view.length}
 function closeLb(){$('lb').classList.remove('on');$('lbImg').removeAttribute('src')}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.folder=b.dataset.f;st.topic='Tümü';render();load(st.folder)});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.topic=b.dataset.t;render()});
@@ -273,7 +273,6 @@ $('lbX').addEventListener('click',closeLb);
 $('lbP').addEventListener('click',()=>openLb((st.idx-1+st.view.length)%st.view.length));
 $('lbN').addEventListener('click',()=>openLb((st.idx+1)%st.view.length));
 $('lb').addEventListener('click',e=>{if(e.target.classList.contains('stage'))closeLb()});
-$('lbCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('lbU').textContent);$('lbCopy').textContent='Kopyalandı'}catch(e){$('lbCopy').textContent='Kopyalanamadı — adres aşağıda'}});
 document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')$('lbP').click();if(e.key==='ArrowRight')$('lbN').click()});
 let tx=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d>0?$('lbP'):$('lbN')).click();tx=null});
 window.addEventListener('pagehide',markSeen);document.addEventListener('visibilitychange',()=>{if(document.hidden)markSeen()});

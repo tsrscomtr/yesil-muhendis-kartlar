@@ -4,6 +4,7 @@ KGK Kurumsal Sürdürülebilirlik Raporlama Uzmanlığı sınavı adayları içi
 
 - `kartlar/` – Instagram'da paylaşılan 1080×1350 PNG kartlar
 - `scripts/render_card.py` – kart tasarımını PNG'ye çeviren betik
+- `index.html` – kart izleyici sayfası (GitHub Pages: https://tsrscomtr.github.io/yesil-muhendis-kartlar/). Depoya eklenen yeni kartı kendiliğinden gösterir; dosya adı `kart-NN.png`, commit mesajı `Kart #NN – Konu` biçiminde olmalı.
 
 ## Panel ekran görüntüsü gönderileri (`paneller/`)
 

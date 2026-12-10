@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yeşil Mühendis Kartları</title>
-<meta name="claude:search" content="Yeşil Mühendis günlük bilgi kartlarını gösteren, yeni kartlar eklendikçe kendini güncelleyen bir galeri. Kartlar numaraya göre listelenir; konuya göre süzülür, aranır ve büyük görünümde ok tuşlarıyla gezilir. Koyu yeşil ve kehribar renkli, kart arşivi ya da Instagram akışı izleyicisi gibi çalışır.">
+<meta name="claude:search" content="Yeşil Mühendis günlük bilgi kartlarını gösteren, yeni kartlar eklendikçe kendini güncelleyen bir galeri; üstte sosyal medya bağlantıları ve Eğitim Paneli tanıtımı yer alır. Kartlar numaraya göre listelenir; konuya göre süzülür, aranır ve büyük görünümde ok tuşlarıyla gezilir. Koyu yeşil ve kehribar renkli, kart arşivi ya da Instagram akışı izleyicisi gibi çalışır.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +25,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 </style>
 </head>
 <body>
+
+<style>
+.soc{background:#0a2c21;color:#e8f0ea;border-bottom:1px solid #ffffff14}
+.soc .wrap{display:flex;align-items:center;gap:10px 16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.soc .lead{font-size:14px;color:#a9c1b3;white-space:nowrap}
+.soc nav{display:flex;gap:8px;flex-wrap:wrap}
+.soc a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff22;color:#fff;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap;transition:background .2s}
+.soc a:hover{background:#ffffff24}
+.soc a.web{background:var(--amb);color:#10231c;border-color:var(--amb)}
+.soc svg{width:20px;height:20px;flex:none}
+@media(max-width:600px){.soc .lead{display:none}.soc .wrap{padding:10px 12px}.soc nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}.soc a{justify-content:center;padding:0 10px;font-size:14px}}
+</style>
+<div class="soc" role="navigation" aria-label="Yeşil Mühendis bağlantıları">
+  <div class="wrap">
+    <span class="lead">Yeşil Mühendis’i takip edin:</span>
+    <nav>
+      <a class="web" href="https://tsrs.com.tr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>tsrs.com.tr</a>
+      <a href="https://www.instagram.com/tsrs.com.tr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      <a href="https://youtube.com/@yesilmuhendis" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>YouTube</a>
+      <a href="https://chat.whatsapp.com/GvNekTVwknNLmvDL3BJ18A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4.2 5 5l1.2-1.3-1.9-1-1 .8c-1-.4-1.8-1.2-2.2-2.2l.8-1-1-1.9z" fill="currentColor" stroke="none"/></svg>WhatsApp grubu</a>
+    </nav>
+  </div>
+</div>
 
 <style>
 .hero{background:var(--g);color:#eef4ef}
@@ -56,6 +79,66 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
     <button class="feat" id="feat" aria-label="En son kartı büyüt"><span class="ph" id="featPh">Kartlar yükleniyor…</span></button>
   </div>
 </header>
+
+<style>
+.promo{background:light-dark(#e3ede5,#0c2a20);border-bottom:1px solid var(--line)}
+.promo .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.promo .kick{display:inline-block;font-size:14px;font-weight:700;color:light-dark(#1d6b4c,#7fd0a8)}
+.promo h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;font-weight:800;margin:10px 0 14px;text-wrap:balance}
+.promo p{margin:0 0 18px;max-width:62ch}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.nums div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mut);line-height:1.35}
+.nums b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.1;color:var(--ink);font-weight:800;white-space:nowrap}
+.feats{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+.feats li{position:relative;padding-left:26px;font-size:15px;line-height:1.45}
+.feats li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.5L12 5.4' fill='none' stroke='%23f0b93b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--g);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--g);color:#fff}
+.btn.amb{background:var(--amb);border-color:var(--amb);color:#10231c}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.ctas small{flex-basis:100%;color:var(--mut);font-size:13px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.shots button{flex:0 0 min(78%,300px);scroll-snap-align:start;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--g);aspect-ratio:4/5;box-shadow:0 18px 40px -20px #0f3d2e99}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.shots-cap{font-size:13px;color:var(--mut);margin-top:6px}
+@media(max-width:900px){.promo .wrap{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}.btn{flex:1 1 100%}}
+</style>
+<section class="band promo" aria-labelledby="promoT">
+  <div class="wrap">
+    <div>
+      <span class="kick">Yeşil Mühendis Eğitim Paneli · tsrs.com.tr</span>
+      <h2 id="promoT">Kartta okuduğunuzu, sınav ayarında sorularla pekiştirin</h2>
+      <p>Bu kartlar her gün bir konuyu ve o konunun sınav tuzağını özetliyor. <b>Eğitim Paneli</b> ise aynı konuları KSRU ve Sürdürülebilirlik Denetimi sınavlarının zorluğunda, gerekçeli ve dayanaklı sorularla çalıştırıyor; nerede hata yaptığınızı gösterip sizi eksik konunuza geri götürüyor.</p>
+      <div class="nums" role="list">
+        <div role="listitem"><b>880</b>özgün soru</div>
+        <div role="listitem"><b>21 + 1</b>deneme sınavı</div>
+        <div role="listitem"><b>280</b>KGK çıkmış sorusu</div>
+        <div role="listitem"><b>105</b>soruluk KSRU provası</div>
+      </div>
+      <ul class="feats">
+        <li>Her soruda gerekçe, dayanak ve dört adımlı çözüm zinciri</li>
+        <li>44 Kurul kararı ve düzenlemeye dayanan 282 soru</li>
+        <li>Güncel kurallar paneli ve muafiyet–süre uzatması takvimi</li>
+        <li>Hata analizi, tekrar kutusu ve 14 tuzak kalıbı</li>
+        <li>Performans panosu, hazırlık göstergesi, gelişim grafiği</li>
+        <li>SGDS 5000 denetim bloğu ve 8 haftalık çalışma planı</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn pri" href="https://tsrs.com.tr/" target="_blank" rel="noopener">Paneli inceleyin</a>
+        <a class="btn amb" href="https://wa.me/905307163250?text=Merhaba%2C%20Ye%C5%9Fil%20M%C3%BChendis%20E%C4%9Fitim%20Paneli%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp’tan bilgi alın</a>
+        <a class="btn sec" href="https://tsrs.com.tr/" target="_blank" rel="noopener">Ücretsiz Fidan Denemesi’ni çözün</a>
+        <small>Sınav sonrasında, lisans sürecinde de başvuru kaynağınız olarak kullanabilirsiniz. İletişim: WhatsApp +90 530 716 32 50 · info@tsrs.com.tr</small>
+      </div>
+    </div>
+    <div>
+      <div class="shots" id="shots" aria-label="Panelden görünümler"></div>
+      <div class="shots-cap">Panelden görünümler · büyütmek için dokunun</div>
+    </div>
+  </div>
+</section>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -115,6 +198,27 @@ main.band{padding-top:28px}
 </main>
 
 <style>
+.endcta{background:var(--g);color:#eef4ef}
+.endcta .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+.endcta h2{margin:0 0 6px;font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:800;text-wrap:balance}
+.endcta p{margin:0;color:#c4d6cb;max-width:60ch}
+.endcta .btn.pri{background:var(--amb);border-color:var(--amb);color:#10231c}
+.endcta .btn.sec{color:#fff;border-color:#ffffff44}
+</style>
+<section class="band endcta" aria-label="Eğitim Paneli">
+  <div class="wrap">
+    <div>
+      <h2>Kartlar başlangıç, panel hazırlığın kendisi</h2>
+      <p>Her gün bir kart, her hafta bir deneme. Hazırlığınızı tek ekrandan ölçün, eksik konunuzu görün, sınava hazır olduğunuzu bilerek girin.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn pri" href="https://tsrs.com.tr/" target="_blank" rel="noopener">tsrs.com.tr’yi ziyaret edin</a>
+      <a class="btn sec" href="https://chat.whatsapp.com/GvNekTVwknNLmvDL3BJ18A" target="_blank" rel="noopener">WhatsApp grubuna katılın</a>
+    </div>
+  </div>
+</section>
+
+<style>
 .lb{position:fixed;inset:0;z-index:20;background:#04140ff2;display:none;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;color:#e8f0ea}
 .lb.on{display:grid}
 .lb header,.lb footer{display:flex;align-items:center;gap:10px;padding:12px max(3vw,14px);flex-wrap:wrap}
@@ -123,6 +227,7 @@ main.band{padding-top:28px}
 .lb .stage img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px #0008}
 .lb button,.lb a{min-height:44px;min-width:44px;border-radius:12px;border:1px solid #ffffff2a;background:#ffffff12;color:#fff;padding:0 14px;cursor:pointer;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .lb footer{justify-content:center}
+.lb .lbcta{flex:1 1 100%;max-width:520px;background:var(--amb);color:#10231c;border-color:var(--amb);font-weight:700}
 .lb .pos{font-size:14px;color:#9fb5aa;min-width:70px;text-align:center}
 .lb .url{flex:1 1 100%;text-align:center;font-size:13px;color:#9fb5aa;overflow-wrap:anywhere}
 </style>
@@ -137,7 +242,7 @@ main.band{padding-top:28px}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Kart görünümü">
   <header><h2 id="lbT"></h2><button id="lbX" aria-label="Kapat">✕</button></header>
   <div class="stage"><img id="lbImg" alt=""></div>
-  <footer><button id="lbP" aria-label="Önceki">← Önceki</button><span class="pos" id="lbPos"></span><button id="lbN" aria-label="Sonraki">Sonraki →</button></footer>
+  <footer><button id="lbP" aria-label="Önceki">← Önceki</button><span class="pos" id="lbPos"></span><button id="lbN" aria-label="Sonraki">Sonraki →</button><a class="lbcta" href="https://tsrs.com.tr/" target="_blank" rel="noopener">Bu konunun sorularını panelde çözün → tsrs.com.tr</a></footer>
 </div>
 
 <script>
@@ -260,7 +365,7 @@ function render(){
 }
 function markSeen(){const a=st.items.kartlar;if(a){seen.kartlar=a.map(x=>x.sha);ls.set('ym-seen',seen)}}
 function openLb(i){st.idx=i;const x=st.view[i];if(!x)return;$('lb').classList.add('on');$('lbImg').src=RAW(x.path);$('lbImg').alt=x.title;$('lbT').textContent=(x.num<9999?'#'+x.num+' · ':'')+x.title+(x.variant?' ('+x.variant+')':'');$('lbPos').textContent=(i+1)+' / '+st.view.length}
-function closeLb(){$('lb').classList.remove('on');$('lbImg').removeAttribute('src')}
+function closeLb(){$('lb').classList.remove('on');$('lbImg').removeAttribute('src');if(st.shotMode){st.shotMode=false;render()}}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.folder=b.dataset.f;st.topic='Tümü';render();load(st.folder)});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.topic=b.dataset.t;render()});
 $('q').addEventListener('input',e=>{st.q=e.target.value;render()});
@@ -310,6 +415,9 @@ async function tick(){
 $('toastB').addEventListener('click',()=>{const t=$('toast');t.classList.remove('on');document.title='Yeşil Mühendis Kartları';st.folder=t.dataset.f;st.topic='Tümü';st.q='';$('q').value='';render();const i=st.view.findIndex(x=>x.path===t.dataset.p);if(i>-1)openLb(i)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 setInterval(tick,POLL_MS);
+const SHOTS=['panel-003-calisma-kocu_A_kurumsal_cerceve.png','panel-002-isi-haritasi_A_kurumsal_cerceve.png','panel-001-t1-kapsam3_A_kurumsal_cerceve.png'];
+$('shots').innerHTML=SHOTS.map((f,i)=>`<button data-s="${i}" aria-label="Panel görünümü ${i+1}"><img loading="lazy" src="${esc(RAW('paneller/'+f))}" alt="Yeşil Mühendis Eğitim Paneli görünümü ${i+1}"></button>`).join('');
+$('shots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.shotMode=true;st.view=SHOTS.map((f,i)=>({path:'paneller/'+f,title:'Eğitim Paneli görünümü '+(i+1),num:9999,variant:''}));openLb(+b.dataset.s)});
 render();
 (async()=>{await load('kartlar');if(st.folder!=='kartlar')load(st.folder);tick()})();
 }

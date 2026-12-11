@@ -76,7 +76,7 @@ $("sheetForm").action=ENDPOINT;
 try{$("sheetForm").submit();timer=setTimeout(()=>finish(false,"Sunucudan yanıt alınamadı. Apps Script dağıtımını kontrol edin."),20000)}catch(e){finish(false,"Gönderim başlatılamadı.")}
 });
 function finish(ok,msg){clearTimeout(timer);busy=false;$("send").textContent="Soruları gönder";if(ok){const n=questions.length;questions=[];write(DRAFT,[]);render();status($("sendStatus"),n+" soru Google E-Tablolar'a kaydedildi. Teşekkürler!","success")}else{render();status($("sendStatus"),msg+" Listeniz silinmedi; tekrar deneyebilirsiniz.","error")}}
-window.addEventListener("message",e=>{if(e.source!==$("sheetFrame").contentWindow)return;const d=e.data;if(d&&d.source==="ksru-question-bank"&&d.type==="SAVE_RESULT")finish(!!d.ok,d.message||"İşlem tamamlandı.")});
+window.addEventListener("message",e=>{const d=e.data;if(d&&typeof d==="object"&&d.source==="ksru-question-bank"&&d.type==="SAVE_RESULT")finish(!!d.ok,d.message||"İşlem tamamlandı.")});
 $("backup").addEventListener("click",()=>{const data={exportedAt:new Date().toISOString(),localSubmissions:read(ARCHIVE,[]),unsentQuestions:questions};const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=u;a.download="hatirlanan-sorular-yedek.json";a.click();URL.revokeObjectURL(u)});
 if(ENDPOINT){$("storage").textContent="Merkezi kayıt etkin. Gönderilen sorular yönetici Google E-Tablolar dosyasına kaydedilir."}
 render();

@@ -1,2 +1,80 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><title>GitHub Pages yönlendirme</title><meta http-equiv="refresh" content="0; url=./index.html"></head><body><p><a href="./index.html">Hatırlanan Sorular Havuzu</a></p></body></html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b35">
+<title>Hatırlanan Sorular Havuzu</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#192b27;background:#f4f7f5;--green:#1c6656;--line:#dce6e1;--muted:#687771}
+*{box-sizing:border-box}body{margin:0;line-height:1.5}.hero{background:#173b35;color:white;padding:28px 18px 55px}.hero div{max-width:900px;margin:auto}.tag{color:#b9d7cb;text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:8px 0}.hero p:last-child{color:#d8e8e1;max-width:690px}
+main{max-width:940px;margin:-30px auto 55px;padding:0 14px}.notice{background:#fff7e8;border:1px solid #e9d8b8;color:#674914;border-radius:12px;padding:12px 15px;margin-bottom:16px;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:17px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 12px 32px #18342b0d}
+h2{font-size:19px;margin:0}.help{font-size:13px;color:var(--muted);margin:5px 0 18px}.field{margin-bottom:15px}label,.label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}.opt{color:#89958f;font-weight:500}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfdcd5;border-radius:9px;font:inherit;font-size:14px;background:white;color:#192b27}textarea{min-height:90px;resize:vertical}.choices{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfcfb}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}.choice{display:flex;align-items:center;gap:8px}.choice b{width:25px;height:25px;flex:none;display:grid;place-items:center;background:#eaf3ef;color:#174d42;border-radius:7px;font-size:12px}.choice input{padding:8px 9px;font-size:13px}
+button{border:0;border-radius:9px;padding:11px 15px;min-height:42px;font:inherit;font-weight:700;cursor:pointer}.primary{background:#1c6656;color:white}.secondary{background:#eaf3ef;color:#174d42}.primary:disabled{opacity:.5;cursor:not-allowed}.full{width:100%}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}.count{background:#eaf3ef;color:#174d42;border-radius:50px;padding:3px 10px;font-weight:800}.empty{padding:18px;text-align:center;border:1px dashed #ccd9d2;border-radius:10px;color:#7a8780;font-size:13px;margin:15px 0}
+.item{border:1px solid var(--line);border-radius:10px;padding:11px;margin:9px 0}.itemtop{display:flex;justify-content:space-between;gap:8px}.module{background:#eaf3ef;color:#174d42;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:800}.theme{font-size:14px;font-weight:750;margin:7px 0 3px}.detail{font-size:12px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0}.remove{background:none;padding:0;color:#8a9690;min-height:25px;font-size:12px}.submit{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+.status{display:none;margin-top:12px;padding:10px 12px;border-radius:9px;font-size:13px}.status.show{display:block}.success{background:#edf8f1;color:#1b5a3d;border:1px solid #cde8d6}.error{background:#fff1f0;color:#a63a36;border:1px solid #f0d0cd}.muted{font-size:12px;color:var(--muted);margin:10px 0}.foot{text-align:center;color:#89958f;font-size:11px;margin-top:20px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.side{order:2}}@media(max-width:440px){.grid{grid-template-columns:1fr}.panel{padding:18px}}
+</style></head>
+<body>
+<header class="hero"><div><div class="tag">Adayların katkısıyla</div><h1>Hatırlanan Sorular Havuzu</h1><p>Kurumsal Sürdürülebilirlik Raporlama Uzmanlığı sınavından sonra hatırladığınız konu ve soru detaylarını paylaşın. Her katkı, sonraki adayların hazırlanmasına yardımcı olur.</p></div></header>
+<main>
+<div class="notice"><b>Not:</b> Yalnızca hatırladığınız bilgileri girin. Soru metnini veya şıkları tam hatırlamıyorsanız boş bırakabilirsiniz. Kişisel ya da gizli bilgi eklemeyin.</div>
+<div class="layout">
+<section class="panel">
+<h2>Hatırlanan soru ekle</h2><p class="help">Soruyu listeye ekleyin; ardından aynı formdan başka sorular da ekleyebilirsiniz.</p>
+<form id="form">
+<div class="field"><label for="module">Modül *</label><select id="module" required><option value="">Modül seçin</option><option>Modül 1</option><option>Modül 2 – Finans</option></select></div>
+<div class="field"><label for="theme">Sorunun ana konusu / teması *</label><input id="theme" maxlength="180" required placeholder="Örn. TSRS 1, önemlilik, iklim riskleri..."></div>
+<div class="field"><label for="question">Hatırladığınız soru veya açıklama <span class="opt">(isteğe bağlı)</span></label><textarea id="question" maxlength="2500" placeholder="Sorunun nasıl sorulduğunu hatırladığınız kadarıyla yazın..."></textarea></div>
+<div class="field choices"><div class="label">Hatırladığınız şıklar <span class="opt">(isteğe bağlı)</span></div><div class="grid">
+<div class="choice"><b>A</b><input id="oA" maxlength="500" aria-label="A şıkkı" placeholder="A şıkkı"></div><div class="choice"><b>B</b><input id="oB" maxlength="500" aria-label="B şıkkı" placeholder="B şıkkı"></div><div class="choice"><b>C</b><input id="oC" maxlength="500" aria-label="C şıkkı" placeholder="C şıkkı"></div><div class="choice"><b>D</b><input id="oD" maxlength="500" aria-label="D şıkkı" placeholder="D şıkkı"></div><div class="choice"><b>E</b><input id="oE" maxlength="500" aria-label="E şıkkı" placeholder="E şıkkı"></div>
+</div></div>
+<button class="primary" type="submit">＋ Listeye soru ekle</button></form>
+<div id="formStatus" class="status" role="status"></div>
+</section>
+<aside class="panel side">
+<div class="head"><h2>Eklediğiniz sorular</h2><span class="count" id="count">0</span></div>
+<p class="help">Göndermeden önce listenizi kontrol edin.</p><div id="list"><div class="empty">Henüz soru eklemediniz.</div></div>
+<div class="submit"><button id="send" class="primary full" disabled>Soruları gönder</button><div class="muted">Listenizdeki tüm sorular tek seferde gönderilir.</div><div id="sendStatus" class="status" role="status"></div></div>
+<p class="muted" id="storage">Google E-Tablolar bağlantısı henüz kurulmadı. Şimdilik kayıtlar bu tarayıcıda tutulur.</p>
+<button id="backup" class="secondary full">Yerel yedekleri indir (JSON)</button>
+</aside>
+</div><div class="foot">Bu havuz adayların hatırladıklarına dayanır; resmî sınav sorusu veya cevap anahtarı değildir.</div>
+</main>
+<form id="sheetForm" method="post" target="sheetFrame" hidden><input name="payload" id="payload"></form><iframe name="sheetFrame" id="sheetFrame" title="Kayıt" hidden></iframe>
+<script src="./config.js"></script>
+<script>
+const ENDPOINT=window.GOOGLE_SCRIPT_URL||"",DRAFT="ksru_draft_v1",ARCHIVE="ksru_archive_v1";
+let questions=read(DRAFT,[]),busy=false,timer=null;
+const $=id=>document.getElementById(id);
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function status(el,msg,kind){el.textContent=msg;el.className="status show "+kind}
+function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+$("count").textContent=questions.length;$("send").disabled=!questions.length||busy;
+$("list").innerHTML=questions.length?questions.map((q,i)=>'<article class="item"><div class="itemtop"><span class="module">'+esc(q.module)+'</span><button class="remove" data-del="'+i+'" type="button">Sil ×</button></div><div class="theme">'+esc(q.theme)+'</div>'+(q.question?'<p class="detail">'+esc(q.question)+'</p>':'')+'<p class="detail">'+Object.entries(q.options).filter(x=>x[1]).map(x=>x[0]+': '+esc(x[1])).join(' · ')+'</p></article>').join(""):'<div class="empty">Henüz soru eklemediniz.</div>';
+}
+$("form").addEventListener("submit",e=>{
+e.preventDefault();const module=$("module").value,theme=$("theme").value.trim();
+if(!module||!theme){status($("formStatus"),"Modül ve konu/tema alanlarını doldurun.","error");return}
+questions.push({module,theme,question:$("question").value.trim(),options:{A:$("oA").value.trim(),B:$("oB").value.trim(),C:$("oC").value.trim(),D:$("oD").value.trim(),E:$("oE").value.trim()}});
+write(DRAFT,questions);render();e.target.reset();$("module").focus();status($("formStatus"),"Soru listenize eklendi. Başka sorular da ekleyebilirsiniz.","success");
+});
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;questions.splice(Number(b.dataset.del),1);write(DRAFT,questions);render()});
+$("send").addEventListener("click",()=>{
+if(busy||!questions.length)return;
+if(!ENDPOINT){const a=read(ARCHIVE,[]);a.push({submittedAt:new Date().toISOString(),questions});if(!write(ARCHIVE,a)){status($("sendStatus"),"Tarayıcıya kaydedilemedi. Lütfen yedek almayı deneyin.","error");return}const n=questions.length;questions=[];write(DRAFT,[]);render();status($("sendStatus"),n+" soru bu tarayıcıya kaydedildi. Ortak havuza gönderilmedi.","success");return}
+busy=true;render();$("send").textContent="Gönderiliyor…";
+$("payload").value=JSON.stringify({source:"ksru-question-bank",submissionId:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),questions});
+$("sheetForm").action=ENDPOINT;
+try{$("sheetForm").submit();timer=setTimeout(()=>finish(false,"Sunucudan yanıt alınamadı. Apps Script dağıtımını kontrol edin."),20000)}catch(e){finish(false,"Gönderim başlatılamadı.")}
+});
+function finish(ok,msg){clearTimeout(timer);busy=false;$("send").textContent="Soruları gönder";if(ok){const n=questions.length;questions=[];write(DRAFT,[]);render();status($("sendStatus"),n+" soru Google E-Tablolar'a kaydedildi. Teşekkürler!","success")}else{render();status($("sendStatus"),msg+" Listeniz silinmedi; tekrar deneyebilirsiniz.","error")}}
+window.addEventListener("message",e=>{if(e.source!==$("sheetFrame").contentWindow)return;const d=e.data;if(d&&d.source==="ksru-question-bank"&&d.type==="SAVE_RESULT")finish(!!d.ok,d.message||"İşlem tamamlandı.")});
+$("backup").addEventListener("click",()=>{const data={exportedAt:new Date().toISOString(),localSubmissions:read(ARCHIVE,[]),unsentQuestions:questions};const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=u;a.download="hatirlanan-sorular-yedek.json";a.click();URL.revokeObjectURL(u)});
+if(ENDPOINT){$("storage").textContent="Merkezi kayıt etkin. Gönderilen sorular yönetici Google E-Tablolar dosyasına kaydedilir."}
+render();
+</script></body></html>

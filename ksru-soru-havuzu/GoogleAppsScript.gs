@@ -1,57 +1,118 @@
 /**
- * Hatırlanan Sorular Havuzu - Google Apps Script
- * Bu kodu hedef Google E-Tablolar dosyasının Uzantılar > Apps Script bölümüne ekleyin.
+ * KSRSU - Hatirlanan Sorular Havuzu
+ * Bagimsiz Apps Script projesi icin.
+ * Ilk olarak setup() fonksiyonunu calistirin; kendi Google E-Tablolar dosyanizi olusturur.
  */
-const SHEET_NAME = "Sorular";
-const HEADERS = ["Kayıt tarihi","Modül","Konu / tema","Hatırlanan soru / açıklama","A şıkkı","B şıkkı","C şıkkı","D şıkkı","E şıkkı","Gönderim numarası"];
+const SHEET_TITLE = "KSRSU - Hatirlanan Sinav Sorulari";
+const TAB_NAME = "Sorular";
+const HEADERS = [
+  "Kayit tarihi", "Modul", "Konu / tema", "Hatirlanan soru / aciklama",
+  "A sikki", "B sikki", "C sikki", "D sikki", "E sikki", "Gonderim numarasi"
+];
+const PROP_SHEET_ID = "KSRSU_SHEET_ID";
 
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss) throw new Error("Script'i hedef E-Tablolar dosyasının içinden açın.");
-  let sh = ss.getSheetByName(SHEET_NAME);
-  if (!sh) sh = ss.insertSheet(SHEET_NAME);
-  if (sh.getLastRow() === 0) {
-    sh.getRange(1,1,1,HEADERS.length).setValues([HEADERS]);
-    sh.setFrozenRows(1);
-    sh.getRange(1,1,1,HEADERS.length).setFontWeight("bold");
-    sh.autoResizeColumns(1,HEADERS.length);
+  const props = PropertiesService.getScriptProperties();
+  let id = props.getProperty(PROP_SHEET_ID);
+  let ss;
+  if (id) {
+    ss = SpreadsheetApp.openById(id);
+  } else {
+    ss = SpreadsheetApp.create(SHEET_TITLE);
+    props.setProperty(PROP_SHEET_ID, ss.getId());
   }
-  Logger.log("Hazır: " + ss.getUrl());
+  let sh = ss.getSheetByName(TAB_NAME);
+  if (!sh) sh = ss.insertSheet(TAB_NAME);
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  }
+  sh.setFrozenRows(1);
+  sh.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
+  sh.autoResizeColumns(1, HEADERS.length);
+  Logger.log("Google E-Tablolar hazir: " + ss.getUrl());
+  return ss.getUrl();
+}
+
+function doGet() {
+  const id = PropertiesService.getScriptProperties().getProperty(PROP_SHEET_ID);
+  const url = id ? SpreadsheetApp.openById(id).getUrl() : "";
+  return HtmlService.createHtmlOutput(
+    "<h3>KSRSU Soru Havuzu bağlantısı aktif.</h3>" +
+    (url ? '<p><a href="' + url + '" target="_blank">Soru tablosunu aç</a></p>' : "<p>Once setup() fonksiyonunu calistirin.</p>")
+  );
 }
 
 function doPost(e) {
   try {
-    if (!e || !e.parameter || !e.parameter.payload) throw new Error("Gönderi içeriği bulunamadı.");
-    const data = JSON.parse(e.parameter.payload);
-    const qs = Array.isArray(data.questions) ? data.questions : [];
-    if (!qs.length || qs.length > 100) throw new Error("Bir gönderimde 1-100 soru olmalıdır.");
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    if (!ss) throw new Error("Bağlı E-Tablolar bulunamadı.");
-    let sh = ss.getSheetByName(SHEET_NAME);
-    if (!sh) {
-      sh = ss.insertSheet(SHEET_NAME);
-      sh.getRange(1,1,1,HEADERS.length).setValues([HEADERS]);
-      sh.setFrozenRows(1);
+    if (!e || !e.parameter || !e.parameter.payload) {
+      throw new Error("Gonderi icerigi bulunamadi.");
     }
-    const id = String(data.submissionId || "").slice(0,100);
-    const rows = qs.map(q => {
-      const o = q.options || {};
-      return [new Date(),clean(q.module,40),clean(q.theme,180),clean(q.question,2500),
-        clean(o.A,500),clean(o.B,500),clean(o.C,500),clean(o.D,500),clean(o.E,500),id];
+    const data = JSON.parse(e.parameter.payload);
+    const questions = Array.isArray(data.questions) ? data.questions : [];
+    if (questions.length < 1 || questions.length > 100) {
+      throw new Error("Bir gonderimde 1-100 soru olmalidir.");
+    }
+
+    const id = PropertiesService.getScriptProperties().getProperty(PROP_SHEET_ID);
+    if (!id) throw new Error("Tablo hazir degil. Projede setup() fonksiyonunu calistirin.");
+    const ss = SpreadsheetApp.openById(id);
+    const sh = ss.getSheetByName(TAB_NAME);
+    if (!sh) throw new Error("Sorular sayfasi bulunamadi.");
+
+    const submissionId = clean_(data.submissionId, 100);
+    const rows = questions.map(function(q) {
+      const opts = q && q.options ? q.options : {};
+      const moduleName = clean_(q.module, 40);
+      if (moduleName !== "Modül 1" && moduleName !== "Modül 2 – Finans") {
+        throw new Error("Gecersiz modul secimi.");
+      }
+      const theme = clean_(q.theme, 180);
+      if (!theme) throw new Error("Konu / tema bos olamaz.");
+      return [
+        new Date(), safeCell_(moduleName), safeCell_(theme),
+        safeCell_(clean_(q.question, 2500)),
+        safeCell_(clean_(opts.A, 500)), safeCell_(clean_(opts.B, 500)),
+        safeCell_(clean_(opts.C, 500)), safeCell_(clean_(opts.D, 500)),
+        safeCell_(clean_(opts.E, 500)), safeCell_(submissionId)
+      ];
     });
+
     const lock = LockService.getScriptLock();
     lock.waitLock(15000);
     try {
-      sh.getRange(sh.getLastRow()+1,1,rows.length,HEADERS.length).setValues(rows);
-    } finally { lock.releaseLock(); }
-    return reply(true, rows.length + " soru kaydedildi.");
+      sh.getRange(sh.getLastRow() + 1, 1, rows.length, HEADERS.length).setValues(rows);
+    } finally {
+      lock.releaseLock();
+    }
+    return response_(true, rows.length + " soru Google E-Tablolar'a kaydedildi.");
   } catch (err) {
-    return reply(false, "Kayıt hatası: " + String(err.message || err));
+    return response_(false, "Kayit hatasi: " + String(err && err.message ? err.message : err));
   }
 }
-function clean(v,n) { return String(v == null ? "" : v).trim().slice(0,n); }
-function reply(ok,message) {
-  const data = JSON.stringify({source:"ksru-question-bank",type:"SAVE_RESULT",ok:ok,message:message}).replace(/</g,"\\u003c");
-  return HtmlService.createHtmlOutput("<!doctype html><html><body><script>window.top.postMessage(" + data + ",'*');</script>İşlem tamamlandı.</body></html>")
+
+function clean_(value, maxLength) {
+  return String(value == null ? "" : value).trim().slice(0, maxLength);
+}
+
+// Formul olarak yorumlanabilecek kullanici metinlerini duz metin olarak sakla.
+function safeCell_(value) {
+  const text = String(value == null ? "" : value);
+  return /^[=+@]/.test(text) ? "'" + text : text;
+}
+
+function response_(ok, message) {
+  const result = JSON.stringify({
+    source: "ksru-question-bank",
+    type: "SAVE_RESULT",
+    ok: ok,
+    message: message
+  }).replace(/</g, "\\u003c");
+
+  const html = "<!doctype html><html><head><meta charset='utf-8'></head><body>" +
+    "<script>window.top.postMessage(" + result + ", '*');</script>" +
+    (ok ? "Kayit tamamlandi." : "Kayit yapilamadi.") +
+    "</body></html>";
+
+  return HtmlService.createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }

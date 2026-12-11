@@ -44,7 +44,10 @@ button{border:0;border-radius:9px;padding:11px 15px;min-height:42px;font:inherit
 </div><div class="foot">Bu havuz adayların hatırladıklarına dayanır; resmî sınav sorusu veya cevap anahtarı değildir.</div>
 </main>
 <form id="sheetForm" method="post" target="sheetFrame" hidden><input name="payload" id="payload"></form><iframe name="sheetFrame" id="sheetFrame" title="Kayıt" hidden></iframe>
-<script src="./config.js"></script>
+<script>
+// Google Apps Script endpoint - connected to the KSRU shared question sheet.
+window.GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbywLEKQuOOjXODzL6y38jJtETMC7jjZcHUnijRvmc5r4JB1t7ucrr_MnzXBfiM2kgm4/exec";
+</script>
 <script>
 const ENDPOINT=window.GOOGLE_SCRIPT_URL||"",DRAFT="ksru_draft_v1",ARCHIVE="ksru_archive_v1";
 let questions=read(DRAFT,[]),busy=false,timer=null;

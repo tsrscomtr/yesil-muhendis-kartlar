@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kart #71 – Senaryo Analizi: Girdi → Yaklaşım → Açıklama</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 52px 60px; display: flex; flex-direction: column; gap: 20px; background: {{ground}}; color: #F3F7F1; font-family: 'Inter', sans-serif">
+
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 14px; background: {{accent}}; color: #0F3D2E; padding: 12px 22px 12px 16px; border-radius: 999px">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F3D2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 14"></path><path d="M5 19c3-5 6-8 10-10"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.2px">Yeşil Mühendis</span>
+</div>
+<div style="font-size: 22px; font-weight: 600; letter-spacing: 2px; color: #B9D2C4">GÜNÜN BİLGİ KARTI · #71</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 20px; font-weight: 600; letter-spacing: 1.2px; color: {{accent}}">TSRS 2 · P.22 · B1–B18</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.04; letter-spacing: -1.5px">Senaryo Analizi: Şartlar → Girdi → Analiz → Güncelleme</h1>
+</div>
+
+<div style="background: #F3F7F1; color: #0F3D2E; border-radius: 20px; padding: 14px 24px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 18px; font-weight: 700; letter-spacing: 2px; color: #1F6B4F">TEMEL HÜKÜM · ORANTILI YAKLAŞIM</div>
+<div style="font-size: 21px; line-height: 1.34; font-weight: 500">İşletme iklim dirençliliğini değerlendirmek için <b>senaryo analizini kullanır</b>; yaklaşım <b>içinde bulunduğu şartlarla orantılı</b> olur (P.22). Yaklaşım, <b>aşırı maliyet veya çabaya katlanmaksızın</b> raporlama tarihinde elde edilebilen <b>tüm makul ve desteklenebilir bilgileri</b> dikkate almalıdır (B1, B8).</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div style="background: #17503C; border-radius: 18px; padding: 14px 20px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700">1 · Şartları değerlendir</span><span style="font-size: 16px; font-weight: 700; color: {{accent}}; white-space: nowrap">B2–B7</span></div>
+<div style="font-size: 18px; line-height: 1.36; color: #DDEBE3">İki faktör (B2): <b style="color: #F3F7F1">maruz kalma</b> ve <b style="color: #F3F7F1">beceri, yetenek, kaynak</b>.<br>Maruziyet arttıkça <b style="color: #F3F7F1">daha nicel / gelişmiş</b> yaklaşımın gerekli olma olasılığı artar (B4); P.10 ve P.25 bilgileri buna dayanak olur (B5).<br>Kaynaklar dâhili ya da harici olabilir (B6). Şartlar analizin <b style="color: #F3F7F1">her yapılışında</b> yeniden değerlendirilir (B3).</div>
+</div>
+
+<div style="background: #17503C; border-radius: 18px; padding: 14px 20px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700">2 · Girdileri seç</span><span style="font-size: 16px; font-weight: 700; color: {{accent}}; white-space: nowrap">B8(a) · B11–B13</span></div>
+<div style="font-size: 18px; line-height: 1.36; color: #DDEBE3">Senaryolar, değişkenler, diğer girdiler: nicel/nitel, dış kaynaklı ya da işletme içi (B11).<br>Yetkili kaynaklardan <b style="color: #F3F7F1">kamuya açık senaryolar</b> aşırı maliyet olmadan ulaşılabilir sayılır (B11); <b style="color: #F3F7F1">uluslararası ve bölgesel</b> senaryolar kullanılabilir, seçim için <b style="color: #F3F7F1">makul ve desteklenebilir dayanak</b> gerekir (B12).<br>Girdiler faaliyet ve <b style="color: #F3F7F1">coğrafi konumla</b> ilgili olmalı (B13).</div>
+</div>
+
+<div style="background: #17503C; border-radius: 18px; padding: 14px 20px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700">3 · Analitik seçimleri yap</span><span style="font-size: 16px; font-weight: 700; color: {{accent}}; white-space: nowrap">B8(b) · B10 · B14–B15</span></div>
+<div style="font-size: 18px; line-height: 1.36; color: #DDEBE3"><b style="color: #F3F7F1">Nitel analiz mi, nicel modelleme mi?</b> İşletme seçimleri önceliklendirir (B14).<br>Nicel bilgi genellikle daha etkili; ancak <b style="color: #F3F7F1">nitel bilgi</b> (senaryo anlatımları dâhil) tek başına da makul ve desteklenebilir temel olabilir (B15).<br>Zaman uzadıkça ve detaylı bilgi azaldıkça <b style="color: #F3F7F1">gereken muhakeme artar</b> (B10).</div>
+</div>
+
+<div style="background: #17503C; border-radius: 18px; padding: 14px 20px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700">4 · Zamanla güncelle</span><span style="font-size: 16px; font-weight: 700; color: {{accent}}; white-space: nowrap">B16–B18</span></div>
+<div style="font-size: 18px; line-height: 1.36; color: #DDEBE3">Yaklaşımın dönemden döneme <b style="color: #F3F7F1">aynı olması gerekmez</b> (B16).<br>Şartlara uygunsa <b style="color: #F3F7F1">basit yaklaşım</b> kullanılabilir (B17); ama maruziyeti yüksek ve kaynağı olan işletme için <b style="color: #F3F7F1">gelişmiş nicel yaklaşım zorunlu</b> (B17).<br>Analiz asgari olarak stratejik planlama döngüsüne göre güncellenir; <b style="color: #F3F7F1">22(a) dirençlilik değerlendirmesi her dönem</b> (B18).</div>
+</div>
+
+</div>
+
+<div style="border: 3px solid {{accent}}; border-radius: 20px; padding: 12px 24px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: {{accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"></path><path d="M12 10v5"></path><path d="M12 17.6v.2"></path></svg>
+<span style="font-size: 19px; font-weight: 700; letter-spacing: 2px; color: {{accent}}">SINAV TUZAKLARI</span>
+</div>
+<div style="font-size: 18px; line-height: 1.4">✗ “Kullanılan senaryonun <b>mutlaka uluslararası geçerliliği</b> bulunmalıdır” → <b>yanlış</b>; bölgesel/yerel senaryo da uygun olabilir (B12; 23.11.2024 Sınavı S.40-C).<br>✗ “Maruziyeti yüksek, kaynağı olan işletme <b>yalnız niteliksel anlatımla yetinebilir</b>” → <b>yanlış</b>; gelişmiş nicel yaklaşım zorunlu (B17).<br>✗ “Nitel bilgi tek başına <b>dayanak olamaz</b>” → <b>yanlış</b> (B15). ✗ “Yaklaşım <b>her dönem aynı kalmalı</b>” → <b>yanlış</b> (B16).</div>
+</div>
+
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 18px; color: #B9D2C4">
+<span style="font-weight: 600; font-size: 18px">KGK Kurumsal Sürdürülebilirlik Raporlama Uzmanlığı Sınavı</span>
+<span style="white-space: nowrap">Kaynak: TSRS 2 · Ek B · tsrs.com.tr</span>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ground":{"editor":"color","default":"#0F3D2E"},"accent":{"editor":"color","default":"#F2B544"},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+renderVals() {
+return { ground: this.props.ground ?? '#0F3D2E', accent: this.props.accent ?? '#F2B544' };
+}
+}
+</script>
+</body>
+</html>
